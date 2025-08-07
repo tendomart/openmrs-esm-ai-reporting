@@ -10,16 +10,18 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Boxes } from './boxes/slot/boxes.component';
 import Greeter from './greeter/greeter.component';
 import PatientGetter from './patient-getter/patient-getter.component';
 import Resources from './resources/resources.component';
+import ChatPage from './chat/chat.component';
 import styles from './root.scss';
 
 const Root: React.FC = () => {
   const { t } = useTranslation();
 
-  return (
+  const HomePage = () => (
     <div className={styles.container}>
       <h3 className={styles.welcome}>{t('welcomeText', 'Welcome to the O3 Template app')}</h3>
       <p className={styles.explainer}>
@@ -33,6 +35,16 @@ const Root: React.FC = () => {
       <PatientGetter />
       <Resources />
     </div>
+  );
+
+  return (
+    <BrowserRouter basename={window['getOpenmrsSpaBase']()}>
+      <Routes>
+        <Route path="/ai-reporting" element={<ChatPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
 

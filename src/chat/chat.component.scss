@@ -1,0 +1,28 @@
+@import '~@openmrs/esm-styleguide/src/vars';
+
+.chatPage {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: calc(100vh - 3rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.pageTitle {
+  @include carbon--type-style('productive-heading-04');
+  color: $text-01;
+  margin-bottom: 1.5rem;
+}
+
+.chatContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: $ui-01;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  max-height: calc(100vh - 10rem);
+  min-height: 500px;
+}

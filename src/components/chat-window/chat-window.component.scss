@@ -1,0 +1,134 @@
+@import '~carbon-components/scss/globals/scss/typography';
+@import '~carbon-components/scss/globals/scss/colors';
+@import '~carbon-components/scss/globals/scss/spacing';
+
+.chatWindow {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: $ui-01;
+  border: 1px solid $ui-03;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chatHeader {
+  padding: $spacing-05;
+  background-color: $ui-03;
+  border-bottom: 1px solid $ui-04;
+  
+  h3 {
+    @include type-style('heading-01');
+    margin: 0;
+    color: $text-01;
+  }
+}
+
+.messagesContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-05;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+}
+
+.message {
+  max-width: 80%;
+  padding: $spacing-04 $spacing-05;
+  border-radius: 1rem;
+  line-height: 1.5;
+  position: relative;
+  word-wrap: break-word;
+  
+  &Content {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  &Text {
+    white-space: pre-wrap;
+  }
+  
+  &Time {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: $spacing-02;
+    align-self: flex-end;
+  }
+}
+
+.userMessage {
+  align-self: flex-end;
+  background-color: $interactive-01;
+  color: white;
+  border-bottom-right-radius: 0.25rem;
+  
+  .messageTime {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.aiMessage {
+  align-self: flex-start;
+  background-color: $ui-02;
+  color: $text-01;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.welcomeMessage {
+  text-align: center;
+  padding: $spacing-06 $spacing-05;
+  color: $text-02;
+  
+  p {
+    margin: 0;
+    @include type-style('body-long-01');
+  }
+}
+
+.inputArea {
+  display: flex;
+  padding: $spacing-05;
+  background-color: $ui-01;
+  border-top: 1px solid $ui-03;
+  gap: $spacing-03;
+  
+  .messageInput {
+    flex: 1;
+    
+    :global(.bx--text-input) {
+      border-radius: 2rem;
+      padding: $spacing-03 $spacing-05;
+    }
+  }
+  
+  .sendButton {
+    border-radius: 2rem;
+    padding: 0 $spacing-05;
+  }
+}
+
+.typingIndicator {
+  display: flex;
+  gap: $spacing-02;
+  padding: $spacing-03 0;
+  
+  span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $interactive-04;
+    animation: bounce 1.4s infinite ease-in-out;
+    
+    &:nth-child(1) { animation-delay: 0s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
